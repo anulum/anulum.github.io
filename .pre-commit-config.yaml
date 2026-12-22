@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# anulum.github.io — Commit hooks; the hosted run "Commit hooks" repeats them on every file
+#
+# tools/install_check_tools.sh installs the tools; ShellCheck comes from the system.
+minimum_pre_commit_version: "4.7.0"
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: No secret in the staged change
+        entry: .venv/bin/gitleaks git --pre-commit --staged --no-banner --redact --ignore-gitleaks-allow
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: ruff
+        name: Python lint and docstrings
+        entry: .venv/bin/ruff check --force-exclude
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Python formatting
+        entry: .venv/bin/ruff format --check --force-exclude
+        language: system
+        types: [python]
+      - id: mypy
+        name: Strict types of the Python tools and tests
+        entry: .venv/bin/mypy
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: site
+        name: Published files say what the README states
+        entry: python3 -m unittest discover -s tests
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: typos
+        name: Spelling
+        entry: .venv/bin/typos --force-exclude
+        language: system
+        types: [text]
+      - id: yamllint
+        name: YAML structure and style
+        entry: .venv/bin/yamllint --strict
+        language: system
+        types: [yaml]
+      - id: taplo
+        name: TOML formatting
+        entry: .venv/bin/taplo fmt --check
+        language: system
+        types: [toml]
+      - id: pymarkdown
+        name: Markdown structure
+        entry: .venv/bin/pymarkdown --config .pymarkdown.yml scan
+        language: system
+        types: [markdown]
+      - id: vale
+        name: Prose of the English documents
+        entry: .venv/bin/vale --no-wrap
+        language: system
+        types: [markdown]
+      - id: lychee
+        name: Links between the documents
+        entry: bash -c 'git ls-files -z "*.md" | xargs -0 .venv/bin/lychee --offline --root-dir "$PWD"'
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: shellcheck
+        name: Shell scripts
+        entry: shellcheck
+        language: system
+        types: [shell]
+      - id: hadolint
+        name: Definition of the development container
+        entry: .venv/bin/hadolint
+        language: system
+        types: [dockerfile]
+      - id: reuse
+        name: Licence and origin of every file
+        entry: .venv/bin/reuse lint --lines
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: conventional-subject
+        name: Conventional Commits subject
+        entry: python3 tools/check_commit_subject.py
+        language: system
+        stages: [commit-msg]

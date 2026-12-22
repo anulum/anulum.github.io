@@ -9,10 +9,17 @@ Contact: www.anulum.li | protoscience@anulum.li
 
 # anulum.github.io
 
-Root GitHub Pages site of the `anulum` account. It carries only the host-wide
+Root GitHub Pages site of the `anulum` account. The site consists of the host-wide
 `robots.txt`, the W3C TDM Reservation Protocol file `/.well-known/tdmrep.json`
 and a redirect to [anulum.li](https://anulum.li/). Project documentation sites
 stay in their own repositories and are served beneath this host.
+
+## Checks and contact
+
+`tests/test_site.py` reads the published files as a crawler and a browser do. The
+commit hooks and the hosted runs repeat it with the other checks; see
+[CONTRIBUTING.md](CONTRIBUTING.md). Corrections go through an issue, security
+concerns through [SECURITY.md](SECURITY.md).
 
 ## Text and data mining reservation
 

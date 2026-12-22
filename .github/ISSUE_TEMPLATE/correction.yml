@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# anulum.github.io — Correction form
+name: Correction
+description: Report a wrong address, a crawler name or an error in a published file.
+title: ""
+body:
+  - type: textarea
+    id: place
+    attributes:
+      label: Where it stands
+      description: Name the file and the line.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is wrong and what is right
+      description: Add the public source that shows it. Leave out private data and credentials.
+    validations:
+      required: true

@@ -1,0 +1,6 @@
+{
+  "name": "anulum.github.io",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
+  "postCreateCommand": "tools/install_check_tools.sh"
+}

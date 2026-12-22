@@ -1,0 +1,18 @@
+{
+  "creators": [
+    {
+      "affiliation": "ANULUM",
+      "name": "Šotek, Miroslav",
+      "orcid": "0009-0009-3560-0851"
+    }
+  ],
+  "description": "Root GitHub Pages site of the anulum account: a redirect to anulum.li, the robots.txt of the host and its text and data mining reservation.",
+  "keywords": [
+    "text and data mining reservation",
+    "robots.txt",
+    "GitHub Pages"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "title": "anulum.github.io: root site of the ANULUM documentation host",
+  "upload_type": "software"
+}

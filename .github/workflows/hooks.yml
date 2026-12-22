@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# anulum.github.io — The commit hooks on every file
+
+name: Commit hooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hooks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hooks:
+    name: Every hook on every file
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner and record its egress
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Read the exact source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # a pull request is checked as a merge commit; its own commit lies below
+      - name: Build the development container
+        run: docker build --tag pages-checks .devcontainer
+      - name: Install the locked tools and run every hook on every file
+        run: >-
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work pages-checks
+          bash -c 'tools/install_check_tools.sh && .venv/bin/pre-commit run --all-files --show-diff-on-failure'
+      - name: Check the subject of the newest commit that is not a merge
+        run: |
+          git log -1 --no-merges --format=%B > "$RUNNER_TEMP/message"
+          python3 tools/check_commit_subject.py "$RUNNER_TEMP/message"
