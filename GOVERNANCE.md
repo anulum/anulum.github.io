@@ -17,17 +17,17 @@ Miroslav Šotek, ANULUM, decides the content, licensing and publication of this 
 
 A change of `main` is published at once, so it is checked before the commit and again by the hosted runs. A failed run is corrected on `main`. See [contributing](CONTRIBUTING.md), [support](SUPPORT.md) and [maintainers](MAINTAINERS.md).
 
-## Rows of the repository standard that do not apply
+## Practices that do not apply here
 
-This repository serves the root of the Pages host. It has no documentation site of its own and publishes no package or release. Four rows of the Enterprise Repository Tier 0 Standard v2 therefore do not apply here:
+This repository serves the root of the Pages host. It has no documentation site of its own and publishes no package or release. Four practices of our repository standard therefore do not apply here:
 
-- **F12:** the configuration of a documentation site.
-- **F15:** changelog fragments.
-- **P06, in part:** the documentation badge. The CI badge stays required.
-- **P07:** the archival in Software Heritage. This repository is a redirect with two text files, not software to cite.
+- the configuration of a documentation site;
+- changelog fragments;
+- a documentation badge; the CI badge stays required;
+- the archival in Software Heritage, because this repository is a redirect with two text files, not software to cite.
 
 The exceptions end as soon as the repository gets a documentation site or a release.
 
-Decision record: sha256:defacf714aa4a72d051839206639489aae80f16e85817c5d95a95c36cc40f6ab (F12, F15 and P06)
+Decision record for the first three: sha256:defacf714aa4a72d051839206639489aae80f16e85817c5d95a95c36cc40f6ab
 
-Decision record: sha256:64719ebe1f08675e4313914f82b0a6c3905f77e03a71463e882106cc2f1b7bfc (P07)
+Decision record for the archival: sha256:64719ebe1f08675e4313914f82b0a6c3905f77e03a71463e882106cc2f1b7bfc
