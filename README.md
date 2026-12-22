@@ -9,6 +9,9 @@ Contact: www.anulum.li | protoscience@anulum.li
 
 # anulum.github.io
 
+[![CI](https://github.com/anulum/anulum.github.io/actions/workflows/hooks.yml/badge.svg?branch=main)](https://github.com/anulum/anulum.github.io/actions/workflows/hooks.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/anulum.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/anulum.github.io)
+
 Root GitHub Pages site of the `anulum` account. The site consists of the host-wide
 `robots.txt`, the W3C TDM Reservation Protocol file `/.well-known/tdmrep.json`
 and a redirect to [anulum.li](https://anulum.li/). Project documentation sites
