@@ -16,3 +16,15 @@ Miroslav Šotek, ANULUM, decides the content, licensing and publication of this 
 - **Project documentation sites** beneath this host belong to their own repositories, with their own governance and licences.
 
 A change of `main` is published at once, so it is checked before the commit and again by the hosted runs. A failed run is corrected on `main`. See [contributing](CONTRIBUTING.md), [support](SUPPORT.md) and [maintainers](MAINTAINERS.md).
+
+## Rows of the repository standard that do not apply
+
+This repository serves the root of the Pages host. It has no documentation site of its own and publishes no package or release. Three rows of the Enterprise Repository Tier 0 Standard v2 therefore do not apply here:
+
+- **F12:** the configuration of a documentation site.
+- **F15:** changelog fragments.
+- **P06, in part:** the documentation badge. The CI badge stays required.
+
+The exception ends as soon as the repository gets a documentation site or a release.
+
+Decision record: sha256:defacf714aa4a72d051839206639489aae80f16e85817c5d95a95c36cc40f6ab
