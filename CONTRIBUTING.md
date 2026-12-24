@@ -10,7 +10,7 @@ anulum.github.io — Contributing
 
 # Contributing
 
-Open an issue before a larger change. The crawler list and the reservation state a legal position; a proposal to change them needs its reason and its source.
+Open an issue before a larger change. The crawler list and the reservation state a legal position; a proposal to change them needs its reason and its source. [ARCHITECTURE.md](ARCHITECTURE.md) says what each published file is for.
 
 The commit hooks check the published files, form, spelling, links, types, licences and secrets. The development container in `.devcontainer/` holds all they need; on Linux with Python 3.12 and ShellCheck they also run directly:
 
