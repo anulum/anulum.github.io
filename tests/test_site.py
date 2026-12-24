@@ -85,6 +85,9 @@ class RootPage(unittest.TestCase):
     def test_the_page_carries_the_reservation(self) -> None:
         self.assertIn({"name": "tdm-reservation", "content": "1"}, self.page.every("meta"))
 
+    def test_search_engines_are_asked_to_leave_the_redirect_out(self) -> None:
+        self.assertIn({"name": "robots", "content": "noindex"}, self.page.every("meta"))
+
     def test_every_address_leads_to_the_company_site_or_stays_on_the_host(self) -> None:
         refresh = [m["content"] for m in self.page.every("meta") if m.get("http-equiv") == "refresh"]
         self.assertEqual(refresh, [f"0; url={HOME}"])
