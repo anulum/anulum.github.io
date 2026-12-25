@@ -63,7 +63,7 @@ repos:
         types: [markdown]
       - id: vale
         name: Prose of the English documents
-        entry: .venv/bin/vale --no-wrap
+        entry: .venv/bin/vale --no-wrap --no-skip
         language: system
         types: [markdown]
       - id: lychee
